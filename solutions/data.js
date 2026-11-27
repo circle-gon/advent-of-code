@@ -1767,6 +1767,189 @@ export default {
       examples: [[["5764801\n17807724", 14897079]], []],
     },
   ],
+  2021: [
+    {
+      name: "Sonar Sweep",
+      examples: [
+        [["199\n200\n208\n210\n200\n207\n240\n269\n260\n263", 7]],
+        [["199\n200\n208\n210\n200\n207\n240\n269\n260\n263", 5]],
+      ],
+    },
+    {
+      name: "Dive!",
+      examples: [
+        [["forward 5\ndown 5\nforward 8\nup 3\ndown 8\nforward 2\n", 150]],
+        [["forward 5\ndown 5\nforward 8\nup 3\ndown 8\nforward 2\n", 900]],
+      ],
+    },
+    {
+      name: "Binary Diagnostic",
+      examples: [
+        [
+          [
+            "00100\n11110\n10110\n10111\n10101\n01111\n00111\n11100\n10000\n11001\n00010\n01010\n",
+            198,
+          ],
+        ],
+        [
+          [
+            "00100\n11110\n10110\n10111\n10101\n01111\n00111\n11100\n10000\n11001\n00010\n01010\n",
+            230,
+          ],
+        ],
+      ],
+    },
+    {
+      name: "Giant Squid",
+      examples: [
+        [
+          [
+            "7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1\n\n22 13 17 11  0\n 8  2 23  4 24\n21  9 14 16  7\n 6 10  3 18  5\n 1 12 20 15 19\n\n 3 15  0  2 22\n 9 18 13 17  5\n19  8  7 25 23\n20 11 10 24  4\n14 21 16 12  6\n\n14 21 17 24  4\n10 16 15  9 19\n18  8 23 26 20\n22 11 13  6  5\n 2  0 12  3  7\n",
+            4512,
+          ],
+        ],
+        [
+          [
+            "7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1\n\n22 13 17 11  0\n 8  2 23  4 24\n21  9 14 16  7\n 6 10  3 18  5\n 1 12 20 15 19\n\n 3 15  0  2 22\n 9 18 13 17  5\n19  8  7 25 23\n20 11 10 24  4\n14 21 16 12  6\n\n14 21 17 24  4\n10 16 15  9 19\n18  8 23 26 20\n22 11 13  6  5\n 2  0 12  3  7\n",
+            1924,
+          ],
+        ],
+      ],
+    },
+    {
+      name: "Hydrothermal Venture",
+      examples: [
+        [
+          [
+            "0,9 -> 5,9\n8,0 -> 0,8\n9,4 -> 3,4\n2,2 -> 2,1\n7,0 -> 7,4\n6,4 -> 2,0\n0,9 -> 2,9\n3,4 -> 1,4\n0,0 -> 8,8\n5,5 -> 8,2\n",
+            5,
+          ],
+        ],
+        [],
+      ],
+    },
+    {
+      name: "Lanternfish",
+      examples: [[["3,4,3,1,2", 5934]], [["3,4,3,1,2", 26984457539]]],
+    },
+    {
+      name: "The Treachery of Whales",
+      examples: [
+        [["16,1,2,0,4,2,7,1,2,14", 37]],
+        [["16,1,2,0,4,2,7,1,2,14", 168]],
+      ],
+    },
+    {
+      name: "Seven Segment Search",
+      examples: [
+        [
+          [
+            "be cfbegad cbdgef fgaecd cgeb fdcge agebfd fecdb fabcd edb | fdgacbe cefdb cefbgd gcbe\nedbfga begcd cbg gc gcadebf fbgde acbgfd abcde gfcbed gfec | fcgedb cgb dgebacf gc\nfgaebd cg bdaec gdafb agbcfd gdcbef bgcad gfac gcb cdgabef | cg cg fdcagb cbg\nfbegcd cbd adcefb dageb afcb bc aefdc ecdab fgdeca fcdbega | efabcd cedba gadfec cb\naecbfdg fbg gf bafeg dbefa fcge gcbea fcaegb dgceab fcbdga | gecf egdcabf bgf bfgea\nfgeab ca afcebg bdacfeg cfaedg gcfdb baec bfadeg bafgc acf | gebdcfa ecba ca fadegcb\ndbcfg fgd bdegcaf fgec aegbdf ecdfab fbedc dacgb gdcebf gf | cefg dcbef fcge gbcadfe\nbdfegc cbegaf gecbf dfcage bdacg ed bedf ced adcbefg gebcd | ed bcgafe cdgba cbgef\negadfb cdbfeg cegd fecab cgb gbdefca cg fgcdab egfdb bfceg | gbdfcae bgc cg cgb\ngcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce\n",
+            26,
+          ],
+        ],
+        [
+          [
+            "acedgfb cdfbe gcdfa fbcad dab cefabd cdfgeb eafb cagedb ab | cdfeb fcadb cdfeb cdbaf",
+            5353,
+          ],
+          [
+            "be cfbegad cbdgef fgaecd cgeb fdcge agebfd fecdb fabcd edb | fdgacbe cefdb cefbgd gcbe\nedbfga begcd cbg gc gcadebf fbgde acbgfd abcde gfcbed gfec | fcgedb cgb dgebacf gc\nfgaebd cg bdaec gdafb agbcfd gdcbef bgcad gfac gcb cdgabef | cg cg fdcagb cbg\nfbegcd cbd adcefb dageb afcb bc aefdc ecdab fgdeca fcdbega | efabcd cedba gadfec cb\naecbfdg fbg gf bafeg dbefa fcge gcbea fcaegb dgceab fcbdga | gecf egdcabf bgf bfgea\nfgeab ca afcebg bdacfeg cfaedg gcfdb baec bfadeg bafgc acf | gebdcfa ecba ca fadegcb\ndbcfg fgd bdegcaf fgec aegbdf ecdfab fbedc dacgb gdcebf gf | cefg dcbef fcge gbcadfe\nbdfegc cbegaf gecbf dfcage bdacg ed bedf ced adcbefg gebcd | ed bcgafe cdgba cbgef\negadfb cdbfeg cegd fecab cgb gbdefca cg fgcdab egfdb bfceg | gbdfcae bgc cg cgb\ngcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce\n",
+            61229,
+          ],
+        ],
+      ],
+    },
+    {
+      name: "Smoke Basin",
+      examples: [
+        [["2199943210\n3987894921\n9856789892\n8767896789\n9899965678\n", 15]],
+        [
+          [
+            "2199943210\n3987894921\n9856789892\n8767896789\n9899965678\n",
+            1134,
+          ],
+        ],
+      ],
+    },
+    {
+      name: "Syntax Scoring",
+      examples: [
+        [
+          [
+            "[({(<(())[]>[[{[]{<()<>>\n[(()[<>])]({[<{<<[]>>(\n{([(<{}[<>[]}>{[]{[(<()>\n(((({<>}<{<{<>}{[]{[]{}\n[[<[([]))<([[{}[[()]]]\n[{[{({}]{}}([{[{{{}}([]\n{<[[]]>}<{[{[{[]{()[[[]\n[<(<(<(<{}))><([]([]()\n<{([([[(<>()){}]>(<<{{\n<{([{{}}[<[[[<>{}]]]>[]]\n",
+            26397,
+          ],
+        ],
+        [
+          [
+            "[({(<(())[]>[[{[]{<()<>>\n[(()[<>])]({[<{<<[]>>(\n{([(<{}[<>[]}>{[]{[(<()>\n(((({<>}<{<{<>}{[]{[]{}\n[[<[([]))<([[{}[[()]]]\n[{[{({}]{}}([{[{{{}}([]\n{<[[]]>}<{[{[{[]{()[[[]\n[<(<(<(<{}))><([]([]()\n<{([([[(<>()){}]>(<<{{\n<{([{{}}[<[[[<>{}]]]>[]]\n",
+            288957,
+          ],
+        ],
+      ],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+    {
+      name: "",
+      examples: [[], []],
+    },
+  ],
   // Mark puzzles solved using special formats, so it can be loaded correctly
   2023: [
     {
