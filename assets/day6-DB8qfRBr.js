@@ -1,0 +1,1 @@
+function a(r){return r.split(",").map(Number)}function f(r,l){const s=a(r);let e=Array(9).fill(0);for(const t of s)e[t]++;for(let t=0;t<l;t++){const n=Array(9).fill(0);for(let o=1;o<=8;o++)n[o-1]=e[o];const u=e[0];n[6]+=u,n[8]+=u,e=n}return e.reduce((t,n)=>t+n)}function c(r){return f(r,80)}function i(r){return f(r,256)}const p=[c,i];export{p as default};

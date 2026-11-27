@@ -1,0 +1,2 @@
+function l(t){return t.split(`
+`).map(n=>n.split("").map(e=>Number(e)))}function u(t){return t.reduce((n,e,r)=>n+e*(1<<t.length-r-1),0)}function m(t){const n=l(t),e=n.reduce((c,a)=>c.map((p,f)=>p+a[f]),Array(n[0].length).fill(0)).map(c=>c>n.length/2?1:0),r=e.map(c=>c===0?1:0),o=u(e),s=u(r);return o*s}function i(t,n){let e=0;for(;t.length>1;){const r=t.reduce((o,s)=>o+s[e],0)>=t.length/2^n?1:0;t=t.filter(o=>o[e]===r),e++}return u(t[0])}function d(t){const n=l(t),e=i(n,!1),r=i(n,!0);return e*r}const g=[m,d];export{g as default};
