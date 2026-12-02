@@ -1,4 +1,4 @@
-// With help from from https://github.com/surgi1/adventofcode/blob/main/2023/day23/script.jsimport { spawnWorkerFor, format } from "/utils.js";
+// With help from from https://github.com/surgi1/adventofcode/blob/main/2023/day23/script.js
 import { spawnWorkerFor, format } from "/utils.js";
 import { parse, DS, addVect, validPos, key } from "./shared.js";
 import worker from "./worker.js?worker&url";

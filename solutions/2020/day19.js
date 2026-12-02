@@ -47,7 +47,6 @@ function compileString2(rules, num) {
 
 function solve(input, func) {
   const { rules, tests } = parse(input);
-  console.log(func(rules, 0));
   const regex = new RegExp("^" + func(rules, 0) + "$");
   let count = 0;
   for (const test of tests) {

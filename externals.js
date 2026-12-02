@@ -1,12 +1,8 @@
 // Taken from https://github.com/datastructures-js/heap with some modifications
 export class Heap {
   constructor(compare) {
-    if (typeof compare !== "function") {
-      throw new Error("Heap constructor expects a compare function");
-    }
     this._compare = compare;
     this._nodes = [];
-    this._leaf = null;
   }
 
   _hasLeftChild(parentIndex) {
@@ -121,16 +117,12 @@ export class Heap {
     for (const node of this._nodes) {
       if (func(node)) result.push(node);
     }
-    if (func(this._leaf)) result.push(this._leaf);
     return result;
   }
 
   push(value) {
     this._nodes.push(value);
     this._heapifyUp(this.length - 1);
-    if (this._leaf === null || this._compare(value, this._leaf) > 0) {
-      this._leaf = value;
-    }
     return this;
   }
 
@@ -140,10 +132,6 @@ export class Heap {
     this._nodes.pop();
     this._heapifyDown(0);
 
-    if (root === this._leaf) {
-      this._leaf = null;
-    }
-
     return root;
   }
 
@@ -152,23 +140,10 @@ export class Heap {
     for (let i = Math.floor(this.length / 2) - 1; i >= 0; i--) {
       this._heapifyDown(i);
     }
-
-    // fix leaf value
-    for (let i = Math.floor(this.length / 2); i < this.length; i++) {
-      const value = this._nodes[i];
-      if (this._leaf === null || this._compare(value, this._leaf) > 0) {
-        this._leaf = value;
-      }
-    }
   }
 
   top() {
-    if (this.isEmpty()) throw new Error("Heap is empty");
     return this._nodes[0];
-  }
-
-  leaf() {
-    return this._leaf;
   }
 
   get length() {
@@ -181,7 +156,6 @@ export class Heap {
 
   clear() {
     this._nodes = [];
-    this._leaf = null;
   }
 }
 

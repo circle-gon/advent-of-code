@@ -197,13 +197,15 @@ async function runManual(interactive) {
 
     let solution;
     let name;
-    const start = performance.now();
+    let end;
 
     try {
       const solver = (await getSolution(getDay()))?.[forDay().part];
       if (solver) {
+        const trimmed = trimInput(forDay().input, toSave.year, getDay());
+        const start = performance.now();
         solution = await solver(
-          trimInput(forDay().input, toSave.year, getDay()),
+          trimmed,
           (value) => {
             if (getType(value) === "dom") addNodes(resultSpan, value);
             else updateSpan.textContent = value;
@@ -211,6 +213,7 @@ async function runManual(interactive) {
           false,
           interactive,
         );
+        end = formatTime(start);
         name = "success";
       } else {
         solution = "No solution created";
@@ -239,7 +242,7 @@ async function runManual(interactive) {
       }`;
     resultSpan.className = name;
     timeSpan.className = name;
-    timeSpan.textContent = formatTime(start);
+    timeSpan.textContent = end;
     updateSpan.textContent = "";
     runBtn.disabled = false;
     runintBtn.disabled = false;

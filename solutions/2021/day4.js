@@ -69,6 +69,8 @@ function part2(input) {
   const alreadyWon = new Set();
   for (const num of nums) {
     for (const [boardIdx, board] of boards.entries()) {
+      if (alreadyWon.has(boardIdx)) continue;
+
       const m = marked[boardIdx];
       const marked1 = board.findIndex((j) => j.includes(num));
       if (marked1 === -1) continue;
@@ -87,7 +89,7 @@ function part2(input) {
         winning |= mayWinning;
       }
 
-      if (winning && !alreadyWon.has(boardIdx)) {
+      if (winning) {
         alreadyWon.add(boardIdx);
         // Find sum
         let sum1 = 0;
