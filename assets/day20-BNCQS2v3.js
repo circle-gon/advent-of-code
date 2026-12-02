@@ -1,0 +1,4 @@
+function e(l,c){return l+51+202*(c+51)}function w(l){const[c,p]=l.split(`
+
+`),t=new Uint8Array(41e3),i=p.split(`
+`);for(const[o,x]of i.entries())for(const[r,a]of x.split("").entries())t[e(r,o)]=a==="#";return[new Uint8Array(c.split("").map(o=>o==="#")),t,i.length-1,i[0].length-1]}function h(l,c){let[p,t,i,o]=w(l),x=0,r=0,a=new Uint8Array(41e3);for(let u=0;u<c;u++){const y=u%2===0&&p[0]!==0;a.fill(y);for(let n=x-1;n<=i+1;n++){let s=t[e(r-2,n-1)]<<7|t[e(r-1,n-1)]<<6|t[e(r-2,n)]<<4|t[e(r-1,n)]<<3|t[e(r-2,n+1)]<<1|t[e(r-1,n+1)];for(let f=r-1;f<=o+1;f++)s<<=1,t[e(f+1,n-1)]?s&=-128:s|=64,t[e(f+1,n-1)]?s&=-16:s|=8,t[e(f+1,n-1)]?s&=-2:s|=1,s&=511,a[e(f,n)]=p[s]}x--,i++,r--,o++;const m=t;t=a,a=m}return t.values().reduce((u,y)=>u+y)}function M(l){return h(l,2)}function d(l){return h(l,50)}const A=[M,d];export{A as default};

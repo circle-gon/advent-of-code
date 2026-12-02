@@ -1,0 +1,2 @@
+function x(t){return t.split(`
+`).map(s=>s.split(" -> ").map(e=>e.split(",").map(Number)))}function b(t,s){const e=x(t),o=new Uint8Array(1e6);let a=0;for(const[[r,c],[d,h]]of e){const i=d-r,p=h-c,M=Math.max(Math.abs(i),Math.abs(p)),u=Math.sign(i),f=Math.sign(p);let n=r*1e3+c;const g=u*1e3+f;if(!(!s&&u!==0&&f!==0))for(let l=0;l<=M;l++,n+=g){const m=o[n];m===1?(a++,o[n]=2):m===0&&(o[n]=1)}}return a}function y(t){return b(t,!1)}function v(t){return b(t,!0)}const k=[y,v];export{k as default};
