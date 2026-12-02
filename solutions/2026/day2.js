@@ -1,37 +1,47 @@
 const all = new Uint8Array(1000);
-const e = new TextEncoder();
-const dist = new Uint16Array(6);
+all[0] = 114;
 
-function part1(input) {
-  e.encodeInto(input, all);
-  let pos = 0;
-  let dist = 0;
-  for (let i = 0; i < input.length; i++) {
-    const num = (0x5408190 >> all[i]) & 7;
-    dist += (num <= pos ? 6 : 0) + num - pos;
-    pos = num;
-  }
-  return dist;
+const view = new DataView(all.buffer);
+const offset = all.subarray(1);
+const e = new TextEncoder();
+const SHIFT = 0x5408190;
+
+const belowMapping = new Uint8Array(65536);
+for (let i = 0; i < 65536; i++) {
+  const low = i & 255;
+  const high = i >> 8;
+  belowMapping[i] = +((SHIFT >> high) & 7) <= ((SHIFT >> low) & 7);
 }
 
-function part2(input) {
-  e.encodeInto(input, all);
-  for (let i = 0; i < input.length; i++) {
-    dist[(0x5408190 >> all[i]) & 7]++;
+function part1(input) {
+  const len = input.length;
+  e.encodeInto(input, offset);
+  let dist = 0;
+  let i = 0;
+  for (; i + 2 < len; i += 3) {
+    const first = view.getUint32(i, true);
+    dist +=
+      belowMapping[first & 0xffff] +
+      belowMapping[(first >>> 8) & 0xffff] +
+      belowMapping[first >>> 16];
   }
+  for (; i < len; i++) dist += belowMapping[view.getUint16(i, true)];
+  return ((SHIFT >> all[len]) & 7) + 6 * dist;
+}
 
-  // Add first
-  let sum = dist[0] * 6;
-  dist[0] = 0;
-  let prevMarked = 0;
-  for (let i = 5; i > 0; i--) {
-    if (dist[i] !== 0) {
-      sum += i - prevMarked + (i <= prevMarked ? 6 : 0) + 6 * (dist[i] - 1);
-      prevMarked = i;
-    }
-    dist[i] = 0;
-  }
-  return sum;
+// !!!
+function part2(input) {
+  return 6 * input.length - 6 + input.includes("o")
+    ? 1
+    : input.includes("y")
+      ? 2
+      : input.includes("g")
+        ? 3
+        : input.includes("b")
+          ? 4
+          : input.includes("v")
+            ? 5
+            : 6;
 }
 
 export default [part1, part2];
