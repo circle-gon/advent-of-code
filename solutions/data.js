@@ -3078,60 +3078,21 @@ export default {
       ],
     },
     {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
-    },
-    {
-      name: "",
-      examples: [[], []],
+      name: "Fulminating Farmland",
+      examples: [
+        [
+          ["obbvb", 16],
+          ["roygbv", 11],
+          ["vbgyor", 30],
+          ["vvvvvv", 35],
+        ],
+        [
+          ["rybryb", 32],
+          ["vrvbvg", 33],
+          ["groovyyoyo", 55],
+          ["roygbvroygbvroygbv", 103],
+        ],
+      ],
     },
     {
       name: "",

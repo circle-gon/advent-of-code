@@ -115,3 +115,11 @@ export function memstr(str, mem) {
   if (out.read < zeroed.length)
     throw new TypeError("Bad string or buffer length needs to be increased");
 }
+
+export function benchmark(solver, count) {
+  return (a, b, c, d) => {
+    const sols = [];
+    for (let i = 0; i < count; i++) sols.push(solver(a, b, c, d));
+    return sols[Math.floor(Math.random() * sols.length)];
+  };
+}

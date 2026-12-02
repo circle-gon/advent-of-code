@@ -1,12 +1,14 @@
 const seen = new Uint8Array(900);
 const input = new Uint8Array(10000);
+const e = new TextEncoder();
 function getSolve(rev, ex) {
   return Function(
     "_input",
     "input",
     "seen",
+    "e",
     `
-  new TextEncoder().encodeInto(_input, input);
+  e.encodeInto(_input, input);
 
   seen.fill(0);
   for (let i = 0; i < _input.length; i += ex ? 3 : 4) {
@@ -49,7 +51,7 @@ function solve(inp, rev, ex) {
   const idx = (rev ? 2 : 0) + (ex ? 1 : 0);
   if (!sols[idx]) {
     const fn = getSolve(rev, ex);
-    sols[idx] = (v) => fn(v, input, seen);
+    sols[idx] = (v) => fn(v, input, seen, e);
   }
   return sols[idx](inp);
 }
